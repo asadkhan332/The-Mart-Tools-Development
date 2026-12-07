@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/*
+  The Mart Tools theme (from the project brief).
+  Use these as Tailwind classes, e.g. bg-primary, text-accent, bg-background,
+  text-foreground, font-heading, font-sans.
+*/
+@theme {
+  --color-primary: #1f5e4b; /* deep green: header, headings, secondary buttons */
+  --color-accent: #f28c28; /* warm orange: buttons and prices */
+  --color-background: #faf7f2; /* off-white page background */
+  --color-foreground: #2b2b2b; /* charcoal text */
+
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
