@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/admin/auth";
 import type { Product } from "@/lib/types";
 import { ProductForm } from "../../product-form";
 import { updateProduct } from "../../actions";
 
 async function EditProduct({ params }: { params: PageProps<"/admin/products/[id]/edit">["params"] }) {
   const { id } = await params;
+  await requireAdmin();
   await connection(); // always read the latest product
   const productId = Number(id);
   if (!/^\d+$/.test(id) || !Number.isSafeInteger(productId)) notFound();

@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/admin/auth";
 import { formatPrice } from "@/lib/format";
 import { formatOrderDate } from "@/lib/admin/format";
 import type { Order, OrderItem } from "@/lib/types";
@@ -10,6 +11,7 @@ type OrderWithItems = Order & {
 };
 
 async function OrdersList() {
+  await requireAdmin();
   await connection(); // always read fresh orders
   const { data, error } = await createAdminClient()
     .from("orders")

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/admin/auth";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -16,6 +17,7 @@ async function SavedNotice({ searchParams }: { searchParams: PageProps<"/admin/p
 }
 
 async function ProductsList() {
+  await requireAdmin();
   await connection();
   const { data, error } = await createAdminClient()
     .from("products")

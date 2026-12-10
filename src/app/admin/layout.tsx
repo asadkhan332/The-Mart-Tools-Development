@@ -4,8 +4,8 @@ import { AdminTabs } from "./admin-tabs";
 
 export const metadata: Metadata = {
   title: "Admin · The Mart Tools",
-  // Keep the admin pages out of search engines. This is not protection:
-  // the admin panel has no login yet (see the PR notes).
+  // Keep the admin pages out of search engines. The password check is in
+  // src/proxy.ts and src/lib/admin/auth.ts.
   robots: { index: false, follow: false },
 };
 

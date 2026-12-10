@@ -3,12 +3,13 @@
 // Server actions for adding and editing products. They run on the server with
 // the secret key (see src/lib/supabase/admin.ts). Nothing here deletes data.
 //
-// NOTE: the admin panel has no login yet (accounts are out of scope in the
-// brief). Anyone who finds /admin can use these actions. See the PR notes.
+// Each action checks the admin sign-in first (requireAdmin), because server
+// actions can be called directly, not only from the admin pages.
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/admin/auth";
 import {
   readProductForm,
   validateProduct,
@@ -28,6 +29,7 @@ export async function createProduct(
   _prev: ProductFormState,
   formData: FormData,
 ): Promise<ProductFormState> {
+  await requireAdmin();
   const values = readProductForm(formData);
   const result = validateProduct(values);
   if (!result.ok) return { values, errors: result.errors };
@@ -47,6 +49,7 @@ export async function updateProduct(
   _prev: ProductFormState,
   formData: FormData,
 ): Promise<ProductFormState> {
+  await requireAdmin();
   const values = readProductForm(formData);
   if (!Number.isSafeInteger(productId) || productId <= 0) {
     return { values, errors: { form: "This product could not be found." } };

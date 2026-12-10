@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { signOut } from "./login/actions";
 
 const tabs = [
   { href: "/admin/orders", label: "Orders" },
@@ -27,18 +28,28 @@ function TabsNav({ pathname }: { pathname: string | null }) {
           </Link>
         );
       })}
+      <form action={signOut}>
+        <button
+          type="submit"
+          className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-white underline"
+        >
+          Sign out
+        </button>
+      </form>
     </nav>
   );
 }
 
 function ActiveTabs() {
-  return <TabsNav pathname={usePathname()} />;
+  const pathname = usePathname();
+  if (pathname === "/admin/login") return null;
+  return <TabsNav pathname={pathname} />;
 }
 
 /** Orders / Products tabs. The active tab is filled in once the URL is known. */
 export function AdminTabs() {
   return (
-    <Suspense fallback={<TabsNav pathname={null} />}>
+    <Suspense fallback={null}>
       <ActiveTabs />
     </Suspense>
   );
